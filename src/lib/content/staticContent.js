@@ -412,7 +412,7 @@ export const DEFAULT_PAGE_SECTIONS = {
     group: {
       title: 'Group visits and private tours',
       intro:
-        'We welcome groups of all sizes, including tour operators, family reunions, historical organizations, and corporate outings. Group admission discounts are available for pre-registered groups of 10 or more.',
+        'We welcome groups of all sizes, including tour operators, family reunions, historical organizations, and corporate outings. Groups pay the standard admission price.',
       commercialTitle: 'Operator scheduling and access',
       commercialDesc:
         'We work closely with local and international tour operators. Commercial bus parking is available onsite. Bookings must be requested at least 14 days in advance to guarantee an exclusive docent guide.',
@@ -440,15 +440,15 @@ export const DEFAULT_PAGE_SECTIONS = {
       schoolCta: {
         title: 'Bringing a school group?',
         description:
-          'We host class visits Tuesday through Friday, with curriculum programs and discounted school pricing.',
+          'We host class visits Tuesday through Friday, with curriculum programs for every grade level.',
         buttonLabel: 'School field trips',
         page: 'learn',
       },
       groupCta: {
         title: 'Private and commercial groups',
         description:
-          'Organizing a tour, family reunion, or company outing for 10 or more? You get special rates and a dedicated guide.',
-        buttonLabel: 'Group admission rates',
+          'Organizing a tour, family reunion, or company outing for 10 or more? Book a group tour with a dedicated guide.',
+        buttonLabel: 'Group visits',
       },
     },
     faq: {

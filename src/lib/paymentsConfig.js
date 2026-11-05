@@ -10,10 +10,10 @@ export const PAYMENTS_ENABLED = false;
 
 export const COMING_SOON_COPY = {
   tickets: {
-    eyebrow: 'Coming soon',
-    title: 'Online ticket booking is on its way',
+    eyebrow: 'Schools & questions',
+    title: 'Planning a school trip?',
     body:
-      'We haven’t set up online payments yet. To reserve a guided tour, ask about group visits, or plan a school trip, please give us a call — we’d love to hear from you.',
+      'School trips aren’t bookable online yet. To plan one, or with any questions about your visit, please give us a call — we’d love to hear from you.',
   },
   support: {
     eyebrow: 'Coming soon',
