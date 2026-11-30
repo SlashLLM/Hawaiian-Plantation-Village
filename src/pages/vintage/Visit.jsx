@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Clock, MapPin, Ticket, ParkingCircle, Footprints, ShieldAlert, ArrowRight, Users, Check, Building, Phone, CalendarDays, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import PageHeaderParallax from '../../components/PageHeaderParallax';
@@ -6,7 +7,7 @@ import { SITE_PHOTOS } from '../../lib/sitePhotos.js';
 import { useAppNavigate } from '../../hooks/useAppNavigate.js';
 import { usePageSection, usePageListSection } from '../../context/ContentProvider.jsx';
 import { VISIT_FAQS } from '../../lib/content/staticContent.js';
-import { GROUP_TICKET_TYPES } from '../../data/ticketing.js';
+import { EVENTS } from '../../data/ticketing.js';
 import SEO from '../../components/SEO.jsx';
 import { submitInquiry } from '../../lib/api.js';
 import EventsCalendar from '../../components/EventsCalendar.jsx';
@@ -24,7 +25,8 @@ export default function Visit() {
   const { section: faqSection } = usePageSection('visit', 'faq', {});
   const { section: eventsHeader } = usePageSection('home', 'eventsHeader', {});
   const { items: allEvents } = usePageListSection('home', 'events');
-  const groupTickets = GROUP_TICKET_TYPES;
+  // Groups pay the same admission as the daily tour.
+  const groupTickets = EVENTS[0].ticket_types;
 
   /** Only events with a resolvable date can be placed on the calendar. */
   const datedEvents = useMemo(() => allEvents.filter((event) => toEventDate(event)), [allEvents]);
@@ -146,7 +148,10 @@ export default function Visit() {
                     <li key={`${slot.label}-${slot.time}`}><strong>{slot.label}:</strong> {slot.time}</li>
                   ))}
                 </ul>
-                <p style={styles.infoDesc}>{TOUR_NOTE}</p>
+                <p style={styles.infoDesc}>
+                  {TOUR_NOTE}{' '}
+                  <Link to="/tickets" style={styles.inlineLink}>Book your tour online</Link>.
+                </p>
               </div>
             )}
 
@@ -219,16 +224,16 @@ export default function Visit() {
               <div className="paper-card animate-fade-in" style={styles.tabContentCard}>
                 <h3 style={styles.tabTitle}>{groupSection?.title ?? 'Group visits and private tours'}</h3>
                 <p style={styles.bodyText}>
-                  {groupSection?.intro ?? 'We welcome groups of all sizes, including tour operators, family reunions, historical organizations, and corporate outings. Group admission discounts are available for pre-registered groups of 10 or more.'}
+                  {groupSection?.intro ?? 'We welcome groups of all sizes, including tour operators, family reunions, historical organizations, and corporate outings. Groups pay the standard admission price.'}
                 </p>
 
                 <div style={styles.infoRow}>
                   <Users size={20} color="var(--cane-green)" />
                   <div>
-                    <p style={styles.infoValue}>Group admission rates</p>
+                    <p style={styles.infoValue}>Admission</p>
                     <div style={{ ...styles.priceList, marginTop: '8px', width: '100%', maxWidth: '380px' }}>
-                      {(groupTickets ?? []).map((ticket) => (
-                        <div key={ticket.slug} style={styles.priceItem}><span>{ticket.label}</span><strong>{ticket.priceDisplay ?? `$${(ticket.priceCents / 100).toFixed(2)}`}</strong></div>
+                      {groupTickets.map((ticket) => (
+                        <div key={ticket.slug} style={styles.priceItem}><span>{ticket.label}</span><strong>{ticket.price_cents === 0 ? 'Free' : `$${(ticket.price_cents / 100).toFixed(2)}`}</strong></div>
                       ))}
                     </div>
                   </div>
@@ -470,7 +475,7 @@ export default function Visit() {
             <div className="paper-card" style={{ ...styles.ctaCard, marginTop: '1.5rem' }}>
               <h4 style={styles.schoolTitle}>{admissionSection?.schoolCta?.title ?? 'Bringing a school group?'}</h4>
               <p style={styles.schoolText}>
-                {admissionSection?.schoolCta?.description ?? 'We host educational class visits Tuesday through Friday. Learn about specialized curriculum programs and discounted school group pricing.'}
+                {admissionSection?.schoolCta?.description ?? 'We host educational class visits Tuesday through Friday. Learn about our curriculum programs.'}
               </p>
               <button className="btn-secondary" onClick={() => setActivePage(admissionSection?.schoolCta?.page ?? 'learn')} style={styles.schoolBtn}>
                 {admissionSection?.schoolCta?.buttonLabel ?? 'School Field Trips'}
@@ -481,10 +486,10 @@ export default function Visit() {
             <div className="paper-card" style={{ ...styles.ctaCard, marginTop: '1.5rem' }}>
               <h4 style={styles.schoolTitle}>{admissionSection?.groupCta?.title ?? 'Private and commercial groups'}</h4>
               <p style={styles.schoolText}>
-                {admissionSection?.groupCta?.description ?? 'Are you organizing a tour operator, family reunion, or corporate event for 10+ people? Get special rates and a dedicated guide.'}
+                {admissionSection?.groupCta?.description ?? 'Are you organizing a tour operator, family reunion, or corporate event for 10+ people? Book a group tour with a dedicated guide.'}
               </p>
               <button className="btn-secondary" onClick={() => setActiveTab('group')} style={styles.schoolBtn}>
-                {admissionSection?.groupCta?.buttonLabel ?? 'Group Admission Rates'}
+                {admissionSection?.groupCta?.buttonLabel ?? 'Group Visits'}
               </button>
             </div>
 
@@ -671,6 +676,12 @@ const styles = {
   },
   schoolBtn: {
     width: '100%'
+  },
+  inlineLink: {
+    color: 'var(--terracotta-clay)',
+    fontWeight: 600,
+    textDecoration: 'underline',
+    textUnderlineOffset: '3px'
   },
   groupInquiryForm: {
     marginTop: '2rem',

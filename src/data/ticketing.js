@@ -79,11 +79,28 @@ export const MEMBERSHIP_TIERS = [
     color: 'var(--tin-rust)',
     benefits: ['Two adults & children under 18', ...MEMBER_BENEFITS],
   },
-];
-
-/** Group admission prices (Visit page, Group visits tab). */
-export const GROUP_TICKET_TYPES = [
-  { slug: 'group-adult', label: 'Group Adults (10+)', priceCents: 1400, priceDisplay: '$14.00' },
-  { slug: 'group-senior-military', label: 'Group Seniors / Military', priceCents: 1000, priceDisplay: '$10.00' },
-  { slug: 'group-youth', label: 'Group Youth (5-12)', priceCents: 600, priceDisplay: '$6.00' },
+  {
+    slug: 'hoe-hana',
+    level: 'Hoe Hana',
+    price: '$100',
+    period: 'per year',
+    color: 'var(--heritage-gold)',
+    benefits: ['Free admission', 'Guided tours for 2 guests'],
+  },
+  {
+    slug: 'wai-hana',
+    level: 'Wai Hana',
+    price: '$250',
+    period: 'per year',
+    color: 'var(--terracotta-clay)',
+    benefits: ['Free admission', 'Guided tours for 4 guests'],
+  },
+  {
+    slug: 'luna',
+    level: 'Luna',
+    price: '$500',
+    period: 'per year',
+    color: 'var(--plantation-ink)',
+    benefits: ['Free admission', 'Guided tours for 6 guests'],
+  },
 ];

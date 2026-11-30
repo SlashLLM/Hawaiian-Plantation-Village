@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronRight, Check, ArrowLeft, ShieldAlert, AlertCircle } from 'lucide-react';
+import { ChevronRight, Check, ArrowLeft, ShieldAlert, AlertCircle, Users, Compass, Bus, Phone } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useAppNavigate } from '../../hooks/useAppNavigate.js';
 import { createBooking, formatCents } from '../../lib/api.js';
@@ -11,7 +11,48 @@ import { formatEventSchedule } from '../../lib/timeFormat.js';
 import { PAYMENTS_ENABLED, COMING_SOON_COPY } from '../../lib/paymentsConfig.js';
 import SEO from '../../components/SEO.jsx';
 
-const slotLabel = (slot) => (typeof slot === 'string' ? slot : slot?.label ?? '');
+const TOUR_BOOKING_OPTIONS = [
+  {
+    id: 'guided-daily-tour',
+    schedule: 'Daily · 10:00 AM',
+    title: 'Guided Daily Tour',
+    description: 'Join a guide at 10:00 AM for a walk through the Village’s homes, gardens and stories.',
+    highlight: 'About 90 minutes · Led by a Village guide',
+    icon: Users,
+    accent: 'var(--cane-green)',
+    url: 'https://www.zeffy.com/en-US/ticketing/guided-daily-tour',
+  },
+  {
+    id: 'self-guided-tour',
+    schedule: 'Mon – Sat · 9:00 AM – 1:00 PM',
+    title: 'Self-Guided Tour',
+    description:
+      'Explore the Village at your own pace. Wander the restored plantation homes, gardens and exhibits, and take in the stories of the camps in whatever order you like.',
+    highlight: 'Go at your own pace',
+    icon: Compass,
+    accent: 'var(--terracotta-clay)',
+    url: 'https://www.zeffy.com/en-US/ticketing/self-guided-tours-3',
+  },
+  {
+    id: 'group-tour',
+    schedule: 'Mon – Sat',
+    title: 'Group Tour',
+    description:
+      'Bring your organization, family reunion or tour group for a guided visit with a dedicated docent.',
+    highlight: 'Call us to arrange your group’s visit',
+    icon: Bus,
+    accent: 'var(--ocean-teal)',
+    // Group tours are booked by phone, not online.
+    bookByPhone: true,
+  },
+];
+
+// Both tours share the daily tour's admission prices.
+const ADMISSION_PRICES = EVENTS[0].ticket_types;
+
+const admissionPrice = (cents) => (cents === 0 ? 'Free' : `$${cents / 100}`);
+
+const slotLabel =(slot) => (typeof slot === 'string' ? slot : slot?.label ?? '');
 
 const todayISO = () => {
   const d = new Date();
@@ -32,6 +73,8 @@ export default function Tickets() {
     subtitle: 'Reserve your guided tour of the Village.',
   });
   const { settings } = useSiteSettings();
+  const contactPhone = settings?.contact?.phone ?? '(808) 677-0110';
+  const contactPhoneHref = settings?.contact?.phoneHref ?? 'tel:8086770110';
   const donationPresets = settings?.donationPresets ?? [];
   const donationAmounts = useMemo(
     () => (donationPresets.length ? donationPresets.map((p) => p.amount) : [5, 10, 25, 50]),
@@ -181,6 +224,66 @@ export default function Tickets() {
         </div>
 
         <div style={styles.container}>
+          <div style={styles.tourOptions}>
+            <div style={styles.tourGrid}>
+              {TOUR_BOOKING_OPTIONS.map(({ icon: Icon, ...tour }) => (
+                <section
+                  key={tour.id}
+                  className="paper-card"
+                  style={{ ...styles.tourCard, borderTop: `4px solid ${tour.accent}` }}
+                  aria-labelledby={`${tour.id}-heading`}
+                >
+                  <div style={{ ...styles.tourIcon, color: tour.accent }} aria-hidden="true">
+                    <Icon size={24} />
+                  </div>
+                  {tour.schedule && <p style={styles.optionSchedule}>{tour.schedule}</p>}
+                  <h2 id={`${tour.id}-heading`} style={styles.dailyTourTitle}>{tour.title}</h2>
+                  <p style={styles.tourDescription}>{tour.description}</p>
+                  {tour.highlight
+                    ? <p style={styles.tourHighlight}>{tour.highlight}</p>
+                    : <div style={styles.tourSpacer} />}
+                  {tour.bookByPhone ? (
+                    <a
+                      href={contactPhoneHref}
+                      className="btn-primary"
+                      style={styles.tourBtn}
+                      aria-label={`Call ${contactPhone} to book the ${tour.title}`}
+                    >
+                      <Phone size={16} /> {contactPhone}
+                    </a>
+                  ) : (
+                    <a
+                      href={tour.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                      style={styles.tourBtn}
+                      aria-label={`Book the ${tour.title}`}
+                    >
+                      Book now <ChevronRight size={16} />
+                    </a>
+                  )}
+                </section>
+              ))}
+            </div>
+
+            <section className="paper-card" style={styles.pricingCard} aria-labelledby="admission-heading">
+              <h2 id="admission-heading" style={styles.dailyTourTitle}>Admission</h2>
+              <p style={styles.optionText}>The same prices apply to the guided and self-guided tours.</p>
+              <ul style={styles.priceList}>
+                {ADMISSION_PRICES.map((tt) => (
+                  <li key={tt.slug} style={styles.priceRow}>
+                    <span style={styles.priceLabel}>
+                      {tt.label}
+                      {tt.requires_id && <span style={styles.priceNote}> · ID required</span>}
+                    </span>
+                    <strong style={styles.priceValue}>{admissionPrice(tt.price_cents)}</strong>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
           <ComingSoon {...COMING_SOON_COPY.tickets}>
             <button type="button" className="btn-secondary" onClick={() => setActivePage('visit')}>
               Plan Your Visit
@@ -460,6 +563,21 @@ const styles = {
   pageTitle: { fontSize: 'clamp(1.75rem, 5vw, 2.8rem)', color: 'var(--koa-wood-dark)', marginBottom: '0.5rem' },
   pageSubtitle: { fontFamily: 'var(--font-body)', fontSize: '1.15rem', color: 'var(--text-muted)', maxWidth: '700px' },
   wizardLayout: { maxWidth: '1000px', margin: '0 auto' },
+  tourOptions: { display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: '1000px', margin: '0 auto 3rem auto' },
+  tourGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' },
+  tourCard: { padding: 'clamp(1.5rem, 4vw, 2.25rem)', borderRadius: '4px', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', minWidth: 0 },
+  tourIcon: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '52px', height: '52px', borderRadius: '50%', backgroundColor: 'var(--sand)', border: '1px solid var(--hairline)', marginBottom: '1.25rem' },
+  dailyTourTitle: { fontSize: '1.5rem', color: 'var(--koa-wood)', marginBottom: '0.5rem' },
+  tourDescription: { fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 },
+  tourHighlight: { fontSize: '0.85rem', fontWeight: 600, color: 'var(--koa-wood)', margin: '1rem 0 1.75rem', paddingTop: '1rem', borderTop: '1px dotted var(--kraft-tan-dark)' },
+  tourSpacer: { height: '1.75rem' },
+  tourBtn: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', textDecoration: 'none', width: '100%', marginTop: 'auto' },
+  pricingCard: { width: '100%', padding: 'clamp(1.25rem, 4vw, 2rem)', borderRadius: '4px', boxSizing: 'border-box' },
+  priceList: { listStyle: 'none', padding: 0, margin: '1.25rem 0 0', display: 'flex', flexDirection: 'column' },
+  priceRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem', padding: '0.85rem 0', borderBottom: '1px dotted var(--kraft-tan-dark)' },
+  priceLabel: { fontSize: '1rem', color: 'var(--koa-wood)', fontWeight: 600, minWidth: 0 },
+  priceNote: { fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 400 },
+  priceValue: { fontSize: '1.15rem', color: 'var(--tin-rust)', flexShrink: 0 },
   stepsBar: {},
   stepNode: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-typewriter)', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--text-muted)', flex: '0 1 auto', minWidth: 0 },
   stepNodeActive: { color: 'var(--cane-green)' },
