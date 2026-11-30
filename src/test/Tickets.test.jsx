@@ -125,8 +125,8 @@ describe('Tickets while payments are not connected', () => {
       .toHaveAttribute('href', 'https://www.zeffy.com/en-US/ticketing/guided-daily-tour');
     expect(screen.getByRole('link', { name: 'Book the Self-Guided Tour' }))
       .toHaveAttribute('href', 'https://www.zeffy.com/en-US/ticketing/self-guided-tours-3');
-    expect(screen.getByRole('link', { name: 'Book the Group Tour' }))
-      .toHaveAttribute('href', 'https://www.zeffy.com/en-US/ticketing/group-tours-4');
+    expect(screen.getByRole('link', { name: /to book the Group Tour/ }))
+      .toHaveAttribute('href', 'tel:8086770110');
   });
 
   it('lists admission prices shared by both tours', () => {
@@ -140,6 +140,6 @@ describe('Tickets while payments are not connected', () => {
 
   it('offers the phone number as a tel: link so visitors can call', () => {
     render(<Tickets />);
-    expect(screen.getByRole('link', { name: /\(808\) 677-0110/ })).toHaveAttribute('href', 'tel:8086770110');
+    expect(screen.getByRole('link', { name: '(808) 677-0110' })).toHaveAttribute('href', 'tel:8086770110');
   });
 });

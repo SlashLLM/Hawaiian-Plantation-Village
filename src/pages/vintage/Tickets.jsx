@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronRight, Check, ArrowLeft, ShieldAlert, AlertCircle, Users, Compass, Bus } from 'lucide-react';
+import { ChevronRight, Check, ArrowLeft, ShieldAlert, AlertCircle, Users, Compass, Bus, Phone } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useAppNavigate } from '../../hooks/useAppNavigate.js';
 import { createBooking, formatCents } from '../../lib/api.js';
@@ -39,9 +39,11 @@ const TOUR_BOOKING_OPTIONS = [
     title: 'Group Tour',
     description:
       'Bring your organization, family reunion or tour group for a guided visit with a dedicated docent.',
+    highlight: 'Call us to arrange your group’s visit',
     icon: Bus,
     accent: 'var(--ocean-teal)',
-    url: 'https://www.zeffy.com/en-US/ticketing/group-tours-4',
+    // Group tours are booked by phone, not online.
+    bookByPhone: true,
   },
 ];
 
@@ -71,6 +73,8 @@ export default function Tickets() {
     subtitle: 'Reserve your guided tour of the Village.',
   });
   const { settings } = useSiteSettings();
+  const contactPhone = settings?.contact?.phone ?? '(808) 677-0110';
+  const contactPhoneHref = settings?.contact?.phoneHref ?? 'tel:8086770110';
   const donationPresets = settings?.donationPresets ?? [];
   const donationAmounts = useMemo(
     () => (donationPresets.length ? donationPresets.map((p) => p.amount) : [5, 10, 25, 50]),
@@ -238,16 +242,27 @@ export default function Tickets() {
                   {tour.highlight
                     ? <p style={styles.tourHighlight}>{tour.highlight}</p>
                     : <div style={styles.tourSpacer} />}
-                  <a
-                    href={tour.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                    style={styles.tourBtn}
-                    aria-label={`Book the ${tour.title}`}
-                  >
-                    Book now <ChevronRight size={16} />
-                  </a>
+                  {tour.bookByPhone ? (
+                    <a
+                      href={contactPhoneHref}
+                      className="btn-primary"
+                      style={styles.tourBtn}
+                      aria-label={`Call ${contactPhone} to book the ${tour.title}`}
+                    >
+                      <Phone size={16} /> {contactPhone}
+                    </a>
+                  ) : (
+                    <a
+                      href={tour.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                      style={styles.tourBtn}
+                      aria-label={`Book the ${tour.title}`}
+                    >
+                      Book now <ChevronRight size={16} />
+                    </a>
+                  )}
                 </section>
               ))}
             </div>
