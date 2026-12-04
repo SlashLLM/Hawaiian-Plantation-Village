@@ -18,6 +18,10 @@ const TOUR_BOOKING_OPTIONS = [
     title: 'Guided Daily Tour',
     description: 'Join a guide at 10:00 AM for a walk through the Village’s homes, gardens and stories.',
     highlight: 'About 90 minutes · Led by a Village guide',
+    notice: [
+      'Please book a date at least 3 business days from today.',
+      'If guided tour tickets have sold out, you can always book a self-guided tour instead.',
+    ],
     icon: Users,
     accent: 'var(--cane-green)',
     url: 'https://www.zeffy.com/en-US/ticketing/guided-daily-tour',
@@ -239,6 +243,16 @@ export default function Tickets() {
                   {tour.schedule && <p style={styles.optionSchedule}>{tour.schedule}</p>}
                   <h2 id={`${tour.id}-heading`} style={styles.dailyTourTitle}>{tour.title}</h2>
                   <p style={styles.tourDescription}>{tour.description}</p>
+                  {tour.notice && (
+                    <div style={styles.tourNotice} role="note">
+                      <AlertCircle size={16} style={styles.tourNoticeIcon} aria-hidden="true" />
+                      <div>
+                        {tour.notice.map((line) => (
+                          <p key={line} style={styles.tourNoticeText}>{line}</p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   {tour.highlight
                     ? <p style={styles.tourHighlight}>{tour.highlight}</p>
                     : <div style={styles.tourSpacer} />}
@@ -571,6 +585,9 @@ const styles = {
   tourDescription: { fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 },
   tourHighlight: { fontSize: '0.85rem', fontWeight: 600, color: 'var(--koa-wood)', margin: '1rem 0 1.75rem', paddingTop: '1rem', borderTop: '1px dotted var(--kraft-tan-dark)' },
   tourSpacer: { height: '1.75rem' },
+  tourNotice: { display: 'flex', gap: '0.5rem', alignItems: 'flex-start', marginTop: '1rem', padding: '0.75rem', background: 'rgba(181, 101, 29, 0.08)', borderLeft: '3px solid var(--tin-rust)' },
+  tourNoticeIcon: { color: 'var(--tin-rust)', flexShrink: 0, marginTop: '2px' },
+  tourNoticeText: { fontSize: '0.85rem', color: 'var(--plantation-ink)', lineHeight: 1.5, margin: '0 0 0.35rem' },
   tourBtn: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', textDecoration: 'none', width: '100%', marginTop: 'auto' },
   pricingCard: { width: '100%', padding: 'clamp(1.25rem, 4vw, 2rem)', borderRadius: '4px', boxSizing: 'border-box' },
   priceList: { listStyle: 'none', padding: 0, margin: '1.25rem 0 0', display: 'flex', flexDirection: 'column' },
