@@ -17,6 +17,10 @@ vi.mock('../lib/api.js', () => ({
   formatCents: (cents) => `$${(cents / 100).toFixed(2)}`,
 }));
 
+vi.mock('../lib/content/cmsApi.js', () => ({
+  fetchClosureNotice: vi.fn(() => Promise.resolve('Dec 25: Christmas Day')),
+}));
+
 vi.mock('../components/QRPass.jsx', () => ({
   default: () => null,
 }));
@@ -45,6 +49,14 @@ vi.mock('../lib/paymentsConfig.js', () => ({
 
 beforeEach(() => {
   paymentsState.enabled = true;
+});
+
+describe('Tickets closure notice', () => {
+  it.each([true, false])('shows upcoming closures with payments enabled: %s', async (enabled) => {
+    paymentsState.enabled = enabled;
+    render(<Tickets />);
+    expect(await screen.findByText('Dec 25: Christmas Day')).toBeInTheDocument();
+  });
 });
 
 describe('Tickets event cards', () => {

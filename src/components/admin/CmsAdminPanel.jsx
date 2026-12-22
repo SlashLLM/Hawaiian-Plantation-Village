@@ -7,6 +7,7 @@ import NewsPanel from './NewsPanel.jsx';
 import CareersPanel from './CareersPanel.jsx';
 import CurriculumPanel from './CurriculumPanel.jsx';
 import SitePopupPanel from './SitePopupPanel.jsx';
+import ClosureNoticePanel from './ClosureNoticePanel.jsx';
 
 const TABS = [
   { id: 'stories', label: 'Stories' },
@@ -14,6 +15,7 @@ const TABS = [
   { id: 'events', label: 'Upcoming Events' },
   { id: 'pages', label: 'Event Pages' },
   { id: 'popup', label: 'Site Popup' },
+  { id: 'closures', label: 'Closed Days' },
   { id: 'news', label: 'News & Announcements' },
   { id: 'careers', label: 'Careers' },
   { id: 'curriculum', label: 'Curriculum' },
@@ -52,6 +54,7 @@ export default function CmsAdminPanel() {
         <CustomPagesPanel seed={pageSeed} onSeedConsumed={() => setPageSeed(null)} />
       )}
       {tab === 'popup' && <SitePopupPanel />}
+      {tab === 'closures' && <ClosureNoticePanel />}
       {tab === 'news' && <NewsPanel />}
       {tab === 'careers' && <CareersPanel />}
       {tab === 'curriculum' && <CurriculumPanel />}
