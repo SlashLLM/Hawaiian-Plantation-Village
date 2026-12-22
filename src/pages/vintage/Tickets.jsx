@@ -6,6 +6,7 @@ import { createBooking, formatCents } from '../../lib/api.js';
 import { EVENTS } from '../../data/ticketing.js';
 import QRPass from '../../components/QRPass.jsx';
 import ComingSoon from '../../components/ComingSoon.jsx';
+import ClosureNotice from '../../components/ClosureNotice.jsx';
 import { usePageSection, useSiteSettings } from '../../context/ContentProvider.jsx';
 import { formatEventSchedule } from '../../lib/timeFormat.js';
 import { PAYMENTS_ENABLED, COMING_SOON_COPY } from '../../lib/paymentsConfig.js';
@@ -224,6 +225,7 @@ export default function Tickets() {
             <span className={`ink-stamp ${header?.stampClass ?? 'gold'}`} style={{ marginBottom: '0.5rem' }}>{header?.stamp ?? 'Tickets'}</span>
             <h1 style={styles.pageTitle}>{header?.title ?? 'Book Tickets'}</h1>
             <p style={styles.pageSubtitle}>{header?.subtitle ?? 'Reserve your guided tour of the Village.'}</p>
+            <ClosureNotice />
           </div>
         </div>
 
@@ -319,6 +321,7 @@ export default function Tickets() {
           <span className={`ink-stamp ${header?.stampClass ?? 'gold'}`} style={{ marginBottom: '0.5rem' }}>{header?.stamp ?? 'REVENUE PLATFORM'}</span>
           <h1 style={styles.pageTitle}>{header?.title ?? 'Book Tickets'}</h1>
           <p style={styles.pageSubtitle}>{header?.subtitle ?? 'Reserve your guided tour of the Village.'}</p>
+          <ClosureNotice />
         </div>
       </div>
 

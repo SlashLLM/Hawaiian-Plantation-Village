@@ -3,8 +3,9 @@ import { supabase, isSupabaseConfigured } from '../supabase.js';
 const CMS_BUCKET = 'cms-media';
 
 /**
- * The home.events section row (Upcoming Events tab). It is the only
- * page_sections row still read at runtime; all other page copy is static.
+ * The home.events section row (Upcoming Events tab). Along with
+ * the site popup and closed days rows below, the only page_sections content
+ * still read at runtime; all other page copy is static.
  */
 export async function fetchHomeEventsSection({ preview = false } = {}) {
   if (!supabase) return null;
@@ -35,6 +36,23 @@ export async function fetchSitePopup() {
     .maybeSingle();
   if (error) throw error;
   return data?.payload ?? undefined;
+}
+
+export const CLOSURES_PAGE_KEY = 'tickets';
+export const CLOSURES_SECTION_KEY = 'closures';
+
+/** Free text listing upcoming closed days (Closed Days tab); '' when unset. */
+export async function fetchClosureNotice() {
+  if (!supabase) return '';
+  const { data, error } = await supabase
+    .from('page_sections')
+    .select('payload')
+    .eq('page_key', CLOSURES_PAGE_KEY)
+    .eq('section_key', CLOSURES_SECTION_KEY)
+    .eq('status', 'published')
+    .maybeSingle();
+  if (error) throw error;
+  return data?.payload?.text ?? '';
 }
 
 export async function fetchPublishedContent(type, { pageKey } = {}) {

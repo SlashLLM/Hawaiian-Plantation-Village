@@ -43,6 +43,7 @@ Only what the **Content CMS tabs** manage is read from Supabase at runtime:
 | Archives | `content_entries` (`photograph`) |
 | Upcoming Events | `page_sections` row `home` / `events` |
 | Event Pages | `custom_pages` |
+| Closed Days | `page_sections` row `tickets` / `closures` |
 | News & Announcements | `content_entries` (`news`) |
 | Careers | `content_entries` (`career`) |
 | Curriculum | `curriculum_modules` / `curriculum_checkpoints` |
