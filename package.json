@@ -5,6 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:test": "vite --mode test",
+    "db:start": "node scripts/setup-local-supabase.mjs",
+    "db:reset": "npx --yes supabase@2.122.1 db reset --local && npm run db:start",
+    "db:stop": "npx --yes supabase@2.122.1 stop",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",

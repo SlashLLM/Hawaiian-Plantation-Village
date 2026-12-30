@@ -13,6 +13,24 @@ React + Vite public site with a Supabase-backed CMS focused on **item lists** (s
 7. Create auth user and `update public.profiles set role = 'admin' where email = '...'`
 8. `npm run dev` — public site at `/`, admin at `/admin`
 
+### Local Supabase (Docker)
+
+With Docker Desktop running:
+
+```bash
+npm run db:start   # start the stack, migrate + seed, write .env.test, create a local admin
+npm run dev:test   # the site against the local database
+npm run db:reset   # wipe the local database and re-apply migrations and seeds
+npm run db:stop    # stop the containers (data is kept)
+```
+
+In this mode the `/admin` CMS forms have a **Demo fill** button that enters sample values (`VITE_DEMO_FILL`).
+Nothing is saved until you press Save.
+
+The `/admin` login is in `.env.test` (gitignored). Vitest also loads that file. Studio runs at
+http://127.0.0.1:55323. Edge functions run locally without email settings, so nothing is
+sent: bookings still save, but contact and inquiry forms return an error.
+
 ### Remote Supabase
 
 ```bash

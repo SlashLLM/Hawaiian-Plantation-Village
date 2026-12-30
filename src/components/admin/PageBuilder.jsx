@@ -14,14 +14,16 @@ import AdminConfirmButton from './AdminConfirmButton.jsx';
 import AdminReadOnlyNotice from './AdminReadOnlyNotice.jsx';
 import MediaUploadField from './MediaUploadField.jsx';
 import StatusBadge from './StatusBadge.jsx';
+import DemoFillButton from './DemoFillButton.jsx';
+import { demoPage } from '../../lib/content/demoContent.js';
 
 function blankPage(seed = {}) {
   return {
     slug: seed.slug ?? '',
     title: seed.title ?? '',
     status: 'draft',
-    seo: { description: '', image: '' },
-    blocks: [],
+    seo: seed.seo ?? { description: '', image: '' },
+    blocks: seed.blocks ?? [],
   };
 }
 
@@ -91,6 +93,13 @@ export default function PageBuilder({ page, seed, onDone }) {
     if (selectedId === id) setSelectedId(null);
   }
 
+  // Keeps a title already typed or handed over by the events panel
+  function handleDemoFill() {
+    const { title, seo, blocks: demoBlocks } = demoPage(customPages);
+    setForm((prev) => ({ ...prev, title: prev.title || title, seo, blocks: demoBlocks }));
+    setSelectedId(null);
+  }
+
   async function save(status) {
     if (!isAdmin) return;
     const title = form.title.trim();
@@ -158,6 +167,7 @@ export default function PageBuilder({ page, seed, onDone }) {
       </div>
 
       <div className="paper-card" style={{ padding: '1.25rem', marginBottom: '1.25rem' }}>
+        {isAdmin && !editingId && <DemoFillButton onFill={handleDemoFill} />}
         <div className="admin-form-grid">
           <LabelledField id="page-title" label="Page title" full>
             <input

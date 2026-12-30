@@ -15,6 +15,8 @@ import AdminEmptyState from './AdminEmptyState.jsx';
 import AdminMessage from './AdminMessage.jsx';
 import AdminToolbar from './AdminToolbar.jsx';
 import AdminConfirmButton from './AdminConfirmButton.jsx';
+import DemoFillButton from './DemoFillButton.jsx';
+import { demoStory } from '../../lib/content/demoContent.js';
 
 const EMPTY_ENTRY = {
   slug: '',
@@ -84,6 +86,11 @@ export default function CampStoriesPanel() {
   function handleAddNew() {
     resetForm();
     scrollIntoViewIfSupported(formRef.current, { behavior: 'smooth', block: 'start' });
+  }
+
+  function handleDemoFill() {
+    setEditingId(null);
+    setForm({ ...EMPTY_ENTRY, ...demoStory(entries) });
   }
 
   async function save(e) {
@@ -160,6 +167,7 @@ export default function CampStoriesPanel() {
       {isAdmin && (
         <form ref={formRef} className="paper-card" onSubmit={save} style={{ padding: '1.25rem', marginBottom: '1.5rem' }}>
           <h4>{editingId ? 'Edit camp story' : 'New camp story'}</h4>
+          <DemoFillButton onFill={handleDemoFill} />
           <div className="admin-form-grid">
             <div className="admin-form-field">
               <label className="admin-form-label">Status</label>

@@ -15,6 +15,8 @@ import LinkFields from './LinkFields.jsx';
 import MediaUploadField from './MediaUploadField.jsx';
 import AdminReadOnlyNotice from './AdminReadOnlyNotice.jsx';
 import AdminMessage from './AdminMessage.jsx';
+import DemoFillButton from './DemoFillButton.jsx';
+import { demoPopup } from '../../lib/content/demoContent.js';
 
 function payloadToForm(payload) {
   const source = payload ?? DEFAULT_POSTER_PAYLOAD;
@@ -49,6 +51,7 @@ export default function SitePopupPanel() {
   const [section, setSection] = useState(null);
   const [form, setForm] = useState(() => payloadToForm(null));
   const [customPages, setCustomPages] = useState([]);
+  const [demoFills, setDemoFills] = useState(0);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -83,6 +86,12 @@ export default function SitePopupPanel() {
 
   function update(patch) {
     setForm((prev) => ({ ...prev, ...patch }));
+  }
+
+  function handleDemoFill() {
+    update(demoPopup(customPages));
+    // Remounts the image field, which keeps its own copy of the alt text
+    setDemoFills((n) => n + 1);
   }
 
   async function save(e) {
@@ -173,6 +182,7 @@ export default function SitePopupPanel() {
 
       <form className="paper-card" onSubmit={save} style={{ padding: '1.25rem' }}>
         <fieldset disabled={!isAdmin} style={{ border: 0, padding: 0, margin: 0 }}>
+          <DemoFillButton onFill={handleDemoFill} />
           <div className="admin-form-field full">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
               <input
@@ -190,6 +200,7 @@ export default function SitePopupPanel() {
           {form.enabled && (
             <div className="admin-form-grid">
               <MediaUploadField
+                key={demoFills}
                 label="Poster image"
                 value={form.image ? { url: form.image, alt: form.alt } : null}
                 altText={form.alt}

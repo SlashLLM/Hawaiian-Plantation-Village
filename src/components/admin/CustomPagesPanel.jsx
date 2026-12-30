@@ -13,11 +13,13 @@ import AdminEmptyState from './AdminEmptyState.jsx';
 import AdminMessage from './AdminMessage.jsx';
 import AdminToolbar from './AdminToolbar.jsx';
 import AdminConfirmButton from './AdminConfirmButton.jsx';
+import DemoFillButton from './DemoFillButton.jsx';
+import { demoPage } from '../../lib/content/demoContent.js';
 
 /**
  * Lists CMS-built pages and hands off to the visual builder.
  *
- * @param {{ seed?: { title?: string, slug?: string }, onSeedConsumed?: () => void }} props
+ * @param {{ seed?: { title?: string, slug?: string, seo?: object, blocks?: object[] }, onSeedConsumed?: () => void }} props
  * `seed` pre-fills a new page — used by the "Build a page for this event"
  * shortcut in the Upcoming Events panel.
  */
@@ -89,6 +91,9 @@ export default function CustomPagesPanel({ seed, onSeedConsumed }) {
 
   return (
     <div>
+      {isAdmin && (
+        <DemoFillButton placement="panel" onFill={() => setEditing({ seed: demoPage(rows) })} />
+      )}
       <p style={{ color: 'var(--text-muted)', marginBottom: '1rem' }}>
         Build a page for an event, then point that event’s “Learn more” button at it.
         Pages are published at {customPagePath('page-name')}.

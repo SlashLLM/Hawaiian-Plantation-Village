@@ -5,6 +5,8 @@ import { CLOSURES_PAGE_KEY, CLOSURES_SECTION_KEY } from '../../lib/content/cmsAp
 import Field from './LabelledField.jsx';
 import AdminReadOnlyNotice from './AdminReadOnlyNotice.jsx';
 import AdminMessage from './AdminMessage.jsx';
+import DemoFillButton from './DemoFillButton.jsx';
+import { demoClosures } from '../../lib/content/demoContent.js';
 
 /**
  * Admin editor for the closed-days box on the Tickets page (ClosureNotice).
@@ -78,6 +80,7 @@ export default function ClosureNoticePanel() {
 
       <form className="paper-card" onSubmit={save} style={{ padding: '1.25rem' }}>
         <fieldset disabled={!isAdmin} style={{ border: 0, padding: 0, margin: 0 }}>
+          <DemoFillButton onFill={() => setText(demoClosures())} />
           <Field
             id="closures-text"
             label="Closed days"

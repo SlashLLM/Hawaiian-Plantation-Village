@@ -14,6 +14,8 @@ import AdminEmptyState from './AdminEmptyState.jsx';
 import AdminMessage from './AdminMessage.jsx';
 import AdminToolbar from './AdminToolbar.jsx';
 import AdminConfirmButton from './AdminConfirmButton.jsx';
+import DemoFillButton from './DemoFillButton.jsx';
+import { demoCheckpoint, demoModule } from '../../lib/content/demoContent.js';
 import ChallengeFields, { challengeForSave, normalizeChallenge } from './ChallengeFields.jsx';
 import VideoUploadField from './VideoUploadField.jsx';
 
@@ -125,6 +127,18 @@ export default function CurriculumPanel() {
     if (!editingModuleId) resetModuleForm();
   }
 
+  function handleDemoModule() {
+    setSelected(null);
+    setEditingModuleId(null);
+    setModuleForm(demoModule(modules));
+    setShowModuleForm(true);
+  }
+
+  function handleDemoCheckpoint() {
+    setEditingCheckpointId(null);
+    setCheckpointForm(demoCheckpoint(checkpoints));
+  }
+
   function startEditCheckpoint(cp) {
     setEditingCheckpointId(cp.id);
     setCheckpointForm({
@@ -178,6 +192,7 @@ export default function CurriculumPanel() {
 
   return (
     <div>
+      {isAdmin && <DemoFillButton placement="panel" onFill={handleDemoModule} />}
       <p style={{ color: 'var(--text-muted)', marginBottom: '1rem' }}>
         Curriculum modules and checkpoints. Game IDs are locked to implemented React/Pixi games.
       </p>
@@ -272,8 +287,9 @@ export default function CurriculumPanel() {
               )}
 
               {isAdmin && showCheckpointForm && (
-                <form className="admin-inline-form" style={{ marginTop: '1rem' }} onSubmit={handleSaveCheckpoint}>
+                <form className="admin-inline-form" style={{ marginTop: '1rem', position: 'relative' }} onSubmit={handleSaveCheckpoint}>
                   <h5>{editingCheckpointId ? 'Edit checkpoint' : 'New checkpoint'}</h5>
+                  <DemoFillButton onFill={handleDemoCheckpoint} />
                   <div className="admin-form-grid">
                     <div className="admin-form-field"><label className="admin-form-label">Label</label><input className="admin-form-input" required value={checkpointForm.label} onChange={(e) => setCheckpointForm({ ...checkpointForm, label: e.target.value })} /></div>
                     <div className="admin-form-field"><label className="admin-form-label">Sort order</label><input type="number" className="admin-form-input" value={checkpointForm.sort_order} onChange={(e) => setCheckpointForm({ ...checkpointForm, sort_order: Number(e.target.value) })} /></div>

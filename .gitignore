@@ -15,6 +15,10 @@ dist-ssr
 .env.*
 !.env.example
 
+# Supabase CLI local runtime files
+supabase/.branches/
+supabase/.temp/start-secrets/
+
 # Playwright
 /test-results/
 /playwright-report/

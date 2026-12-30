@@ -24,6 +24,8 @@ import AdminEmptyState from './AdminEmptyState.jsx';
 import AdminMessage from './AdminMessage.jsx';
 import AdminToolbar from './AdminToolbar.jsx';
 import AdminConfirmButton from './AdminConfirmButton.jsx';
+import DemoFillButton from './DemoFillButton.jsx';
+import { demoEvent } from '../../lib/content/demoContent.js';
 
 const EMPTY_ITEM = {
   slug: '',
@@ -110,6 +112,11 @@ export default function CommunityProgramsPanel({ onBuildPage }) {
       },
     });
     scrollIntoViewIfSupported(formRef.current, { behavior: 'smooth', block: 'start' });
+  }
+
+  function handleDemoFill() {
+    setEditingIndex(null);
+    setForm(demoEvent(items, customPages));
   }
 
   async function persistItems(nextItems, { status } = {}) {
@@ -259,6 +266,7 @@ export default function CommunityProgramsPanel({ onBuildPage }) {
       {isAdmin && (
         <form ref={formRef} className="paper-card" onSubmit={save} style={{ padding: '1.25rem', marginBottom: '1.5rem' }}>
           <h4>{editingIndex != null ? 'Edit event' : 'New event'}</h4>
+          <DemoFillButton onFill={handleDemoFill} />
           <div className="admin-form-grid">
             <div className="admin-form-field full">
               <label className="admin-form-label">Title</label>

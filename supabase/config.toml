@@ -1,17 +1,37 @@
+# Local stack only. Ports are 553xx (not the default 543xx) so it can run next to
+# another project's local Supabase.
+project_id = "hpv"
+
 [api]
 enabled = true
-port = 54321
+port = 55321
 schemas = ["public"]
 extra_search_path = ["public", "extensions"]
 max_rows = 1000
 
 [db]
-port = 54322
-major_version = 15
+port = 55322
+shadow_port = 55320
+major_version = 17
+
+[db.seed]
+enabled = true
+# Order matters: seed_cms.sql needs the events created by seed.sql
+sql_paths = ["./seed.sql", "./seed_cms.sql"]
 
 [studio]
 enabled = true
-port = 54323
+port = 55323
+
+# Not used by the site; off to keep the local stack small
+[realtime]
+enabled = false
+
+[analytics]
+enabled = false
+
+[local_smtp]
+enabled = false
 
 [auth]
 enabled = true
