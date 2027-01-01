@@ -70,7 +70,7 @@ export const DEFAULT_SITE_SETTINGS = {
   hours: {
     schedule: 'Monday – Saturday: 9:00 AM – 2:00 PM',
     toursNote: 'Guided tour at 10:00 AM',
-    closedNote: 'Closed on Sundays and major state holidays.',
+    closedNote: 'Closed on Sundays. Closed on Labor Day, Thanksgiving, Friday after Thanksgiving, Christmas, and New Year\'s Day.',
     parking: 'Free Visitor Parking Onsite',
   },
   hero: {
@@ -382,7 +382,7 @@ export const DEFAULT_PAGE_SECTIONS = {
     hours: {
       title: 'Opening hours',
       schedule: 'Monday – Saturday: 9:00 AM – 2:00 PM',
-      closedNote: 'Closed on Sundays and major state holidays.',
+      closedNote: 'Closed on Sundays. Closed on Labor Day, Thanksgiving, Friday after Thanksgiving, Christmas, and New Year\'s Day.',
       toursIntro:
         'To experience the stories fully, we highly recommend taking our daily guided tour led by resident docents:',
       tourSlots: [

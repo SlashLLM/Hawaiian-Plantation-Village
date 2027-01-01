@@ -12,7 +12,7 @@ import SEO from '../../components/SEO.jsx';
 import { submitInquiry } from '../../lib/api.js';
 import EventsCalendar from '../../components/EventsCalendar.jsx';
 import { toEventDate } from '../../lib/timeFormat.js';
-import { TOUR_NOTE, TOUR_SLOTS, VISIT_DIRECTIONS } from '../../data/brochureContent.js';
+import { SELF_TOUR_NOTE, TOUR_BOOKING_NOTICE, TOUR_NOTE, TOUR_SLOTS, VISIT_DIRECTIONS } from '../../data/brochureContent.js';
 
 export default function Visit() {
   const setActivePage = useAppNavigate();
@@ -130,7 +130,7 @@ export default function Visit() {
                   <Clock size={20} color="var(--cane-green)" />
                   <div>
                     <p style={styles.infoValue}>{hoursSection?.schedule ?? 'Monday – Saturday: 9:00 AM – 2:00 PM'}</p>
-                    <p style={styles.infoDesc}>{hoursSection?.closedNote ?? 'Closed on Sundays and major state holidays.'}</p>
+                    <p style={styles.infoDesc}>{hoursSection?.closedNote ?? 'Closed on Sundays. Closed on Labor Day, Thanksgiving, Friday after Thanksgiving, Christmas, and New Year\'s Day.'}</p>
                     <p style={styles.infoDesc}>
                       {hoursSection?.lastEntryNote ?? 'Last entry for self-tour is at 1:00 PM.'}
                     </p>
@@ -150,6 +150,8 @@ export default function Visit() {
                 </ul>
                 <p style={styles.infoDesc}>
                   {TOUR_NOTE}{' '}
+                  <mark style={styles.bookingNotice}>{TOUR_BOOKING_NOTICE}</mark>{' '}
+                  {SELF_TOUR_NOTE}{' '}
                   <Link to="/tickets" style={styles.inlineLink}>Book your tour online</Link>.
                 </p>
               </div>
@@ -569,6 +571,15 @@ const styles = {
     fontSize: '0.95rem',
     color: 'var(--muted-sage)',
     lineHeight: '1.65'
+  },
+  bookingNotice: {
+    backgroundColor: 'rgba(201, 131, 4, 0.22)',
+    color: 'var(--plantation-ink)',
+    fontWeight: 600,
+    padding: '2px 6px',
+    borderRadius: '4px',
+    boxDecorationBreak: 'clone',
+    WebkitBoxDecorationBreak: 'clone'
   },
   directionsList: {
     fontSize: '0.95rem',
