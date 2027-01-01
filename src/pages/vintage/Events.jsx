@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import PageHeaderParallax from '../../components/PageHeaderParallax';
-import EventsCalendar from '../../components/EventsCalendar.jsx';
+import CurrentNewsletter from '../../components/CurrentNewsletter.jsx';
 import LearnMoreLink from '../../components/LearnMoreLink.jsx';
 import SEO from '../../components/SEO.jsx';
 import { useAppNavigate } from '../../hooks/useAppNavigate.js';
@@ -10,7 +10,7 @@ import { useAuth } from '../../hooks/useAuth.js';
 import { useEventPagePrefetch } from '../../hooks/useEventPagePrefetch.js';
 import { usePageSection, usePageListSection } from '../../context/ContentProvider.jsx';
 import { SITE_PHOTOS } from '../../lib/sitePhotos.js';
-import { formatEventDateRangeLabel, toEventDate } from '../../lib/timeFormat.js';
+import { formatEventDateRangeLabel } from '../../lib/timeFormat.js';
 
 function Reveal({ children, delay = 0 }) {
   const reduced = useReducedMotion();
@@ -39,9 +39,6 @@ export default function Events() {
   // Warm the pages these events link to, so "Learn more" opens without a wait
   // even on touch devices where there is no hover to react to.
   useEventPagePrefetch(events, { preview: isStaff });
-
-  /** Only events with a resolvable date can be placed on the calendar. */
-  const datedEvents = useMemo(() => events.filter((event) => toEventDate(event)), [events]);
 
   return (
     <div>
@@ -97,19 +94,13 @@ export default function Events() {
         </div>
       </section>
 
-      {datedEvents.length > 0 && (
-        <section className="editorial-section on-sand">
-          <div className="editorial-shell">
-            <Reveal>
-              <p className="editorial-eyebrow">Calendar</p>
-              <h2 className="editorial-title">Find a date that works for you.</h2>
-            </Reveal>
-            <div style={{ marginTop: '2rem' }}>
-              <EventsCalendar events={datedEvents} />
-            </div>
-          </div>
-        </section>
-      )}
+      <section className="editorial-section on-sand">
+        <div className="editorial-shell">
+          <Reveal>
+            <CurrentNewsletter />
+          </Reveal>
+        </div>
+      </section>
     </div>
   );
 }

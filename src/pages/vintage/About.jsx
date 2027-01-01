@@ -923,7 +923,7 @@ export default function About({ activeTab: propActiveTab, setActiveTab: propSetA
                       <p style={styles.infoText}>
                         {hours.schedule ?? 'Monday through Saturday'}<br />
                         {hours.toursNote ?? 'Guided tour at 10:00 AM'}<br />
-                        <span style={{ fontSize: '0.75rem', color: 'var(--tin-rust)', fontWeight: 'bold' }}>{hours.closedNote ?? '*Closed Sundays & Major State Holidays'}</span>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--tin-rust)', fontWeight: 'bold' }}>{hours.closedNote ?? 'Closed on Sundays. Closed on Labor Day, Thanksgiving, Friday after Thanksgiving, Christmas, and New Year\'s Day.'}</span>
                       </p>
                     </div>
                   </div>

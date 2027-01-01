@@ -20,7 +20,11 @@ export const TOUR_SLOTS = [
 ];
 
 export const TOUR_NOTE =
-  'Guided tours run Monday – Saturday at 10:00 AM, led by bilingual guides who "talk story." Self-tours are also available.';
+  'Guided tours run Monday – Saturday at 10:00 AM, led by bilingual guides who "talk story."';
+
+export const TOUR_BOOKING_NOTICE = 'Guided tours must be booked three business days in advance.';
+
+export const SELF_TOUR_NOTE = 'Self-tours are also available.';
 
 export const MISSION_STATEMENT = {
   statement:

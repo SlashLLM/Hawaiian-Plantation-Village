@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, FileText } from 'lucide-react';
 import PageHeaderParallax from '../../components/PageHeaderParallax';
-import { NEWSLETTERS, NEWSLETTER_CATEGORIES } from '../../data/newsletters.js';
+import NewsletterCard from '../../components/NewsletterCard.jsx';
+import { NEWSLETTERS, NEWSLETTER_CATEGORIES, newestFirst } from '../../data/newsletters.js';
 import { SITE_PHOTOS } from '../../lib/sitePhotos.js';
 import SEO from '../../components/SEO.jsx';
 
@@ -20,8 +20,6 @@ function Reveal({ children, delay = 0 }) {
     </motion.div>
   );
 }
-
-const newestFirst = (a, b) => b.sortKey.localeCompare(a.sortKey);
 
 export default function Newsletters() {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -98,23 +96,7 @@ export default function Newsletters() {
             <ul className="newsletter-grid">
               {category.issues.map((issue) => (
                 <li key={issue.href}>
-                  <a
-                    className="newsletter-card"
-                    href={issue.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${issue.title}${issue.note ? ` — ${issue.note}` : ''} (PDF, opens in a new tab)`}
-                  >
-                    <span className="newsletter-icon" aria-hidden="true">
-                      <FileText size={22} />
-                    </span>
-                    <span className="newsletter-body">
-                      <span className="archive-card-meta">PDF</span>
-                      <span className="archive-card-title">{issue.title}</span>
-                      {issue.note && <span className="door-note">{issue.note}</span>}
-                    </span>
-                    <ArrowUpRight size={18} className="newsletter-arrow" aria-hidden="true" />
-                  </a>
+                  <NewsletterCard issue={issue} />
                 </li>
               ))}
             </ul>

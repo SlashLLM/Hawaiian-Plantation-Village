@@ -4,6 +4,9 @@
  *
  * `sortKey` is YYYY-MM so issues order chronologically; seasonal issues use
  * the season's first month (Spring 03, Summer 06, Fall 09, Winter 12).
+ *
+ * The newest issue is featured on /events. Optional `cover` (image),
+ * `summary` and `highlights` fill out that feature.
  */
 export const NEWSLETTER_CATEGORIES = [
   {
@@ -25,7 +28,25 @@ export const NEWSLETTER_CATEGORIES = [
 
 const file = (name) => `/newsletters/${name}`;
 
+/** Sort comparator: most recent issue first. */
+export const newestFirst = (a, b) => b.sortKey.localeCompare(a.sortKey);
+
 export const NEWSLETTERS = [
+  {
+    title: 'December 2026',
+    year: 2026,
+    sortKey: '2026-12',
+    category: 'monthly',
+    href: file('HPV_December_2026_Newsletter.pdf'),
+    cover: file('covers/december-2026.webp'),
+    summary: 'Meet our new Executive Director, look back at the Harvest Moon Festival, and see what is coming up at the Village in early 2027.',
+    highlights: [
+      'Lunar New Year Celebration: February 20, 2027',
+      'Messages from our President and Executive Director',
+      '4th Annual Harvest Moon Festival recap',
+      'Recipe: Maggie’s Pansit',
+    ],
+  },
   { title: 'April 2025', year: 2025, sortKey: '2025-04', category: 'festival', note: 'With bon dance inserts', href: file('April_2025_Newsletter_bon_dance_inserts_opt.pdf') },
   { title: 'January 2025', year: 2025, sortKey: '2025-01', category: 'monthly', href: file('January_2025_Newsletter_opt.pdf') },
   { title: 'April 2024', year: 2024, sortKey: '2024-04', category: 'festival', note: '34th Annual Obon Celebration', href: file('2024_April_Newsletter_34th_Annual_Obon_Celebration.pdf') },
